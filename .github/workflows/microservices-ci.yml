@@ -28,7 +28,7 @@ jobs:
           cache: maven
 
       - name: Build and test ${{ matrix.service }}
-        run: ./mvnw -f ./${{ matrix.service }}/pom.xml test
+        run: bash ./mvnw -f ./${{ matrix.service }}/pom.xml test
 
   package:
     runs-on: ubuntu-latest
@@ -49,7 +49,7 @@ jobs:
           cache: maven
 
       - name: Build jar for ${{ matrix.service }}
-        run: ./mvnw -f ./${{ matrix.service }}/pom.xml package -DskipTests
+        run: bash ./mvnw -f ./${{ matrix.service }}/pom.xml package -DskipTests
 
       - name: Upload build artifact for ${{ matrix.service }}
         uses: actions/upload-artifact@v4
